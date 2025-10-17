@@ -2,68 +2,65 @@
  *Автор: Гончаров Роман*
  *Вариант: 4           *
  ***********************/
- 
+
 #include <iostream>
 
 using namespace std;
 
-  double calculateNegativeAverage(double arr[], int size){
+  double calculateNegativeAverage(double arrayOfDigits[], int arrayLength) {
   double sum = 0.0;
   int count  = 0;
-  
-  for (int i = 0; i < size; i++){
-  if (arr[i] < 0){
-  sum += arr[i];
-  count++;
-}
-}
-  
-  if (count == 0){
+
+  for (int NumberOfElement = 0; NumberOfElement < arrayLength; NumberOfElement++) {
+    if (arrayOfDigits[NumberOfElement] < 0) {
+      sum  += arrayOfDigits[NumberOfElement];
+      count++;
+    }
+  }
+  if (count == 0) {
   return 0.0;
 }
-  
   return sum / count;
 }
+  void inputArray(double arrayOfDigits[], int arrayLength, const string& arrayName) {
 
-  void inputArray(double arr[], int size, const string& arrayName){
-
-  cout << "Enter elements of array " << arrayName << " (" << size << " elements):" << endl;
-  for (int i = 0; i < size; i++){
-  cout << arrayName << "[" << i << "] = ";
-  cin  >> arr[i];
+  cout << "Enter elements of array " << arrayName << " (" << arrayLength << " elements):" << endl;
+    for (int NumberOfElement = 0; NumberOfElement < arrayLength; NumberOfElement++) {
+      cout << arrayName << "[" << NumberOfElement << "] = ";
+      cin  >> arrayOfDigits[NumberOfElement];
+    }
 }
-}
-
-  void printArray(double arr[], int size, const string& arrayName){
+  void printArray(double arrayOfDigits[], int arrayLength, const string& arrayName) {
   cout << "Array " << arrayName << ": ";
-  for (int i = 0; i < size; i++){
-      
-  cout << arr[i] << " ";
-}
-  cout << endl;
-}
+    for (int NumberOfElement = 0; NumberOfElement < arrayLength; NumberOfElement++) {
 
-  int main(){
+    cout << arrayOfDigits[NumberOfElement] << " ";
+}
+    cout << endl;
+}
+  int main() {
   int k, n;
-  
-  cout << "Enter sizes of arrays F and G (k n): ";
-  cin >> k >> n;
-  
+
+  cout << "Enter length of arrays F and G (k n): ";
+  cin  >> k >> n;
+
   double F[k];
   double G[n];
-  
+
   inputArray(F, k, "F");
   inputArray(G, n, "G");
-  
+
   cout << "\nEntered arrays:" << endl;
-  printArray(F, k, "F");
-  printArray(G, n, "G");
-  
-  double avgF = calculateNegativeAverage(F, k);
-  double avgG = calculateNegativeAverage(G, n);
-  
+    printArray(F, k, "F");
+    printArray(G, n, "G");
+
+  double avgF;
+  double avgG;
+  avgF = calculateNegativeAverage(F, k);
+  avgG = calculateNegativeAverage(G, n);
+
   cout << "\nResults:\nAverage of negative elements in array F: " << avgF 
        << "\nAverage of negative elements in array G: " << avgG   << endl;
-  
+
   return 0;
 }
